@@ -22,7 +22,10 @@ const upload = multer({ storage: storage })
 // Route to create a new item
 router.post('/', upload.single('photo'), async (req, res) => {
     try {
-        const { name, price, rating, category } = req.body;
+        if (!req.file) {
+            return res.status(400).json({ message: 'Photo is required' });
+        }
+        const { name, price, rating, category, quantity } = req.body;
         const imageUrl = req.file.path; // ✅ Cloudinary URL
         // const photopath = req.file ? req.file.path : null //This used for storing file path in data base but not using here because we are directly storing the buffer or base64 data of file(photo) in database
 

@@ -5,9 +5,14 @@ const ITEM = require('../models/items')
 
 // define the home page route
 router.get('/', async (req, res) => {
-const category = 'fruits';
-  const items = await ITEM.find({ category }); 
-  res.render('index', { items });  // ✅ Pass items to EJS
+  const category = 'fruits';
+  try {
+    const items = await ITEM.find({ category });
+    res.render('index', { items });
+  } catch (err) {
+    console.log(err);
+    res.status(500).send('Server error');
+  }
 })
 
 router.get('/category/:name', async (req, res) => {

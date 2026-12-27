@@ -1,6 +1,6 @@
 const express = require('express')
 const router = express.Router()
-const loginLayout = "../views/layouts/login.ejs"
+const loginLayout = "layouts/login"
 
 router.get('/', (req, res) => {
     res.render('login',  { layout: loginLayout })

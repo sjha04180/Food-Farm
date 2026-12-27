@@ -1,7 +1,7 @@
 const express = require('express')
 const router = express.Router()
 const ITEM = require('../models/items')
-const allProductsLayout = "../views/layouts/allProducts.ejs"
+const allProductsLayout = "layouts/allProducts"
 
 router.get('/', async (req, res) => {
   try {
@@ -14,7 +14,7 @@ router.get('/', async (req, res) => {
 
 router.get('/search', async (req, res) => {
   const { query } = req.query; 
-  category = query;
+  const category = query;
   try {
     const items = await ITEM.find({ category }); // strictly matching
    res.render('AllProducts', { items, layout: allProductsLayout });  // render to a template

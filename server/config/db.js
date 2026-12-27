@@ -1,13 +1,34 @@
 const mongoose = require('mongoose');
-const connectDB = async () =>{
-    try {
-        mongoose.set('strictQuery', false);
-         const conn = await mongoose.connect(process.env.MONGODB_URI);
-        console.log(`Database Connected: ${conn.connection.host}`);
-    } catch (error) {
-        console.log(error);
-        
-    }
+
+let cached = global._mongooseCache;
+if (!cached) {
+    cached = global._mongooseCache = { conn: null, promise: null };
 }
+
+const connectDB = async () => {
+    if (!process.env.MONGODB_URI) {
+        throw new Error('MONGODB_URI environment variable is not set');
+    }
+
+    if (cached.conn && mongoose.connection.readyState === 1) {
+        return cached.conn;
+    }
+
+    if (!cached.promise) {
+        mongoose.set('strictQuery', false);
+        cached.promise = mongoose.connect(process.env.MONGODB_URI, {
+            bufferCommands: false
+        }).then((mongooseInstance) => {
+            console.log(`Database Connected: ${mongooseInstance.connection.host}`);
+            return mongooseInstance;
+        }).catch((error) => {
+            cached.promise = null;
+            throw error;
+        });
+    }
+
+    cached.conn = await cached.promise;
+    return cached.conn;
+};
 
 module.exports = connectDB;

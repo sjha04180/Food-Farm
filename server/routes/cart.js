@@ -1,6 +1,6 @@
 const express = require('express')
 const router = express.Router()
-const cartLayout = "../views/layouts/cart.ejs"
+const cartLayout = "layouts/cart"
 
 router.get('/', async (req, res) => {
   try {

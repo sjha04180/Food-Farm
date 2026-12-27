@@ -4,8 +4,10 @@
   "main": "app.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js",
     "dev": "nodemon app.js",
-    "build": "npx @tailwindcss/cli -i ./public/src/input.css -o ./public/src/output.css --watch"
+    "build": "npx @tailwindcss/cli -i ./public/src/input.css -o ./public/src/output.css --minify",
+    "build:watch": "npx @tailwindcss/cli -i ./public/src/input.css -o ./public/src/output.css --watch"
   },
   "keywords": [],
   "author": "",
@@ -14,6 +16,7 @@
   "dependencies": {
     "@tailwindcss/cli": "^4.1.11",
     "cloudinary": "^1.41.3",
+    "connect-mongo": "^6.0.0",
     "dotenv": "^17.0.1",
     "ejs": "^3.1.10",
     "express": "^5.1.0",
